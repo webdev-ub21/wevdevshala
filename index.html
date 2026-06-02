@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आधुनिक हिंदी वेबसाइट - वीडियो एवं सपोर्ट प्लेटफॉर्म</title>
+    <!-- Tailwind CSS for modern UI -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- TOP HEADER / NAVIGATION -->
+    <nav class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-indigo-600 text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-play-css fa-video text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900 tracking-tight">डिजिटल<span class="text-indigo-600">मंच</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Secure Subscribe / Support Button -->
+                    <button onclick="toggleModal()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-5 py-2 rounded-full font-medium shadow-md hover:shadow-lg transition-all duration-200 flex items-center space-x-2 cursor-pointer">
+                        <i class="fa-solid fa-heart animate-pulse"></i>
+                        <span>सहयोग करें (Support)</span>
+                    </button>
+                    <!-- Language Toggle (Demo) -->
+                    <button class="text-sm border border-gray-300 rounded-md px-3 py-1.5 hover:bg-gray-50 font-medium">English / हिंदी</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- HERO SECTION -->
+        <div class="bg-gradient-to-br from-indigo-900 to-purple-800 rounded-2xl text-white p-6 sm:p-10 mb-8 shadow-xl relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="relative z-10 max-w-2xl">
+                <span class="bg-indigo-500/30 text-indigo-200 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">नया अपडेट v2.0</span>
+                <h1 class="text-3xl sm:text-4xl font-bold mt-4 mb-2 leading-tight">वीडियो शेयरिंग और आत्मनिर्भर क्रिएटर प्लेटफॉर्म</h1>
+                <p class="text-indigo-100 text-sm sm:text-base mb-6">यहाँ आप सुरक्षित रूप से ज्ञानवर्धक वीडियो अपलोड कर सकते हैं, उन्हें डाउनलोड कर सकते हैं और अपने सच्चे समर्थकों से सीधे मदद प्राप्त कर सकते हैं।</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#upload-section" class="bg-white text-indigo-900 px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-indigo-50 transition-colors">वीडियो अपलोड करें</a>
+                    <a href="#download-section" class="bg-indigo-700/50 border border-indigo-400/30 text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-indigo-700/80 transition-colors">वीडियो देखें और डाउनलोड करें</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- LEFT COLUMN: VIDEO UPLOAD (1 Part) -->
+            <div id="upload-section" class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 sticky top-24">
+                    <h2 class="text-lg font-bold text-gray-900 mb-4 flex items-center space-x-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-indigo-600"></i>
+                        <span>नया वीडियो अपलोड करें</span>
+                    </h2>
+                    
+                    <!-- Upload Area -->
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-500 transition-colors cursor-pointer bg-gray-50/50 group">
+                        <input type="file" id="video-file" class="hidden" accept="video/*" onchange="simulateUpload()">
+                        <label for="video-file" class="cursor-pointer block">
+                            <i class="fa-solid fa-file-video text-4xl text-gray-400 group-hover:text-indigo-500 transition-colors mb-3"></i>
+                            <p class="text-sm font-medium text-gray-700">वीडियो फाइल यहाँ खींचें या क्लिक करें</p>
+                            <p class="text-xs text-gray-400 mt-1">MP4, WEBM या MKV (अधिकतम 50MB)</p>
+                        </label>
+                    </div>
+
+                    <!-- Progress Bar (Hidden by Default, triggers on upload) -->
+                    <div id="upload-progress-container" class="hidden mt-4">
+                        <div class="flex justify-between text-xs text-gray-600 mb-1">
+                            <span id="upload-status">अपलोड हो रहा है...</span>
+                            <span id="upload-percentage">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="upload-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Video Details Form -->
+                    <form class="mt-4 space-y-4" onsubmit="event.preventDefault();">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">वीडियो का शीर्षक (Title)</label>
+                            <input type="text" placeholder="उदाहरण: ग्रामीण विकास में जीआईएस तकनीक" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">विवरण (Description)</label>
+                            <textarea rows="3" placeholder="इस वीडियो के बारे में कुछ लिखें..." class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></textarea>
+                        </div>
+                        <button type="button" onclick="simulateUpload()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg text-sm transition-colors shadow-sm">
+                            सहेजें और पब्लिश करें
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: VIDEO FEED & DOWNLOADS (2 Parts) -->
+            <div id="download-section" class="lg:col-span-2 space-y-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-gray-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-film text-indigo-600"></i>
+                        <span>उपलब्ध वीडियो (डाउनलोड हेतु)</span>
+                    </h2>
+                    <span class="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded-md font-medium">कुल वीडियो: 2</span>
+                </div>
+
+                <!-- Video Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Video Card 1 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between">
+                        <div>
+                            <!-- Simulated Video Player/Thumbnail -->
+                            <div class="bg-slate-800 aspect-video w-full relative flex items-center justify-center text-white">
+                                <i class="fa-solid fa-circle-play text-4xl opacity-80 hover:opacity-100 cursor-pointer transition-opacity"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-[10px] px-1.5 py-0.5 rounded font-mono">04:15</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-gray-900 text-base mb-1 hover:text-indigo-600 cursor-pointer">फसल बीमा योजना के लाभ और प्रक्रिया</h3>
+                                <p class="text-xs text-gray-500 line-clamp-2">इस वीडियो में प्रधानमंत्री फसल बीमा योजना के अंतर्गत क्लेम और रजिस्ट्रेशन की पूरी प्रक्रिया को बारीकी से समझाया गया है।</p>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0 border-t border-gray-50 flex items-center justify-between mt-auto">
+                            <span class="text-[11px] text-gray-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>मई 2026</span>
+                            <!-- Direct Download Button -->
+                            <a href="#" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 transition-colors">
+                                <i class="fa-solid fa-circle-arrow-down"></i>
+                                <span>डाउनलोड करें</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 2 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between">
+                        <div>
+                            <!-- Simulated Video Player/Thumbnail -->
+                            <div class="bg-slate-800 aspect-video w-full relative flex items-center justify-center text-white">
+                                <i class="fa-solid fa-circle-play text-4xl opacity-80 hover:opacity-100 cursor-pointer transition-opacity"></i>
+                                <span class="absolute bottom-2 right-2 bg-black/70 text-[10px] px-1.5 py-0.5 rounded font-mono">12:40</span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-gray-900 text-base mb-1 hover:text-indigo-600 cursor-pointer">रिमोट सेंसिंग और कल्टीवेशन मैपिंग</h3>
+                                <p class="text-xs text-gray-500 line-clamp-2">QGIS सॉफ्टवेयर की मदद से ग्रामीण क्षेत्रों का जीआईएस मैप तैयार करने और खेतों की बाउंड्री मार्किंग की लाइव गाइड।</p>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0 border-t border-gray-50 flex items-center justify-between mt-auto">
+                            <span class="text-[11px] text-gray-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>जून 2026</span>
+                            <!-- Direct Download Button -->
+                            <a href="#" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 transition-colors">
+                                <i class="fa-solid fa-circle-arrow-down"></i>
+                                <span>डाउनलोड करें</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECURE PAYMENT & SUBSCRIPTION MODAL (POP-UP) -->
+    <div id="payment-modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <!-- Gray Background Overlay -->
+        <div onclick="toggleModal()" class="modal-overlay absolute w-full h-full bg-gray-900/60 backdrop-blur-xs"></div>
+        
+        <!-- Modal Content Box -->
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-xl shadow-2xl z-50 overflow-y-auto max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                    <p class="text-base font-bold">सुरक्षित सहयोग गेटवे (Secure Pay)</p>
+                </div>
+                <div onclick="toggleModal()" class="modal-close cursor-pointer p-1 hover:bg-white/20 rounded-full transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6">
+                <div class="text-center">
+                    <h4 class="text-lg font-bold text-gray-900">आर्थिक योगदान देकर समर्थन करें</h4>
+                    <p class="text-xs text-gray-500 mt-1">आपका लघु योगदान ग्रामीण विकास और तकनीकी शिक्षा को बढ़ावा देने में मदद करता है।</p>
+                </div>
+
+                <!-- OPTION 1: 100% FREE DIRECT UPI (Zero Transaction Fee) -->
+                <div class="border border-amber-200 bg-amber-50/50 rounded-xl p-4 relative">
+                    <span class="absolute -top-2.5 left-4 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">सर्वश्रेष्ठ विकल्प (0% शुल्क)</span>
+                    
+                    <div class="flex flex-col items-center mt-2">
+                        <!-- Simulated QR Code (Placeholder for your real GPay/PhonePe QR) -->
+                        <div class="bg-white p-3 border border-gray-200 rounded-lg shadow-inner mb-3 text-center">
+                            <i class="fa-solid fa-qrcode text-8xl text-gray-800"></i>
+                            <p class="text-[10px] font-mono text-gray-400 mt-1">स्कैन करके पे करें</p>
+                        </div>
+                        
+                        <p class="text-xs font-semibold text-gray-700">UPI ID के माध्यम से भेजें:</p>
+                        <!-- Replace 'yourid@upi' with your actual UPI ID -->
+                        <div class="flex items-center space-x-2 mt-1 bg-white border border-gray-300 rounded-lg px-3 py-1.5 w-full justify-between">
+                            <span class="font-mono text-xs text-indigo-600 font-bold" id="upi-id">yourid@upi</span>
+                            <button onclick="copyUPI()" class="text-xs text-gray-500 hover:text-indigo-600 font-medium flex items-center space-x-1 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-text">कॉपी</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-gray-200"></div>
+                    <span class="flex-shrink mx-4 text-xs text-gray-400 font-medium">अथवा (ऑनलाइन गेटवे)</span>
+                    <div class="flex-grow border-t border-gray-200"></div>
+                </div>
+
+                <!-- OPTION 2: PREMIUM SECURE PAYMENT GATEWAY (Card, Netbanking) -->
+                <div class="space-y-3">
+                    <!-- Secure Gateway Button (Razorpay/Cashfree Demo) -->
+                    <button class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-between shadow-sm cursor-pointer">
+                        <span class="flex items-center space-x-2">
+                            <i class="fa-regular fa-credit-card text-amber-400"></i>
+                            <span>डेबिट/क्रेडिट कार्ड, नेटबैंकिंग</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                    </button>
+                    
+                    <div class="flex items-center justify-center space-x-4 text-[11px] text-gray-400 font-medium">
+                        <span><i class="fa-solid fa-lock text-emerald-500 mr-1"></i>256-bit Encrypted</span>
+                        <span>•</span>
+                        <span>PCI-DSS Compliant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-200 mt-16 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
+            © 2026 डिजिटलमंच प्लेटफॉर्म। सभी अधिकार सुरक्षित।
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT FOR TESTING -->
+    <script>
+        // Toggle Subscription Modal Pop-up
+        function toggleModal () {
+            const body = document.querySelector('body')
+            const modal = document.querySelector('#payment-modal')
+            modal.classList.toggle('opacity-0')
+            modal.classList.toggle('pointer-events-none')
+            body.classList.toggle('modal-active')
+        }
+
+        // Copy UPI Functionality
+        function copyUPI() {
+            const upiId = document.getElementById('upi-id').innerText;
+            navigator.clipboard.writeText(upiId).then(() => {
+                const copyText = document.getElementById('copy-text');
+                copyText.innerText = 'कॉपी हुआ!';
+                copyText.classList.add('text-emerald-600');
+                setTimeout(() => {
+                    copyText.innerText = 'कॉपी';
+                    copyText.classList.remove('text-emerald-600');
+                }, 2000);
+            });
+        }
+
+        // Simulate Video Upload Progress Bar
+        function simulateUpload() {
+            const container = document.getElementById('upload-progress-container');
+            const bar = document.getElementById('upload-progress-bar');
+            const percentage = document.getElementById('upload-percentage');
+            const status = document.getElementById('upload-status');
+            
+            container.classList.remove('hidden');
+            status.innerText = 'फाइल अपलोड हो रही है...';
+            
+            let width = 0;
+            const id = setInterval(frame, 40);
+            function frame() {
+                if (width >= 100) {
+                    clearInterval(id);
+                    status.innerText = 'सफलतापूर्वक अपलोड संपन्न!';
+                    status.classList.add('text-emerald-600');
+                    alert('परीक्षण सफ़ल: वीडियो फाइल फ्रंटेंड पर प्रोसेस हो गई है!');
+                } else {
+                    width++;
+                    bar.style.width = width + '%';
+                    percentage.innerText = width + '%';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
